@@ -121,6 +121,22 @@ h1 {
   color: #ffffff;
 }
 
+.btn.install-btn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn.install-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .file-btn {
   position: relative;
   overflow: hidden;
