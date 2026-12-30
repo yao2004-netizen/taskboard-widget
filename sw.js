@@ -1,7 +1,7 @@
 /* 任务板 Service Worker：静态缓存 + Windows 小组件生命周期。 */
 importScripts('./db.js');
 
-const CACHE_NAME = 'taskboard-v1';
+const CACHE_NAME = 'taskboard-v2';
 const WIDGET_TAG = 'taskboard';
 
 const APP_SHELL = [
