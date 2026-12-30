@@ -237,6 +237,26 @@
     }
   }
 
+  function setupInstallButton() {
+    const installBtn = $('#installBtn');
+    if (!installBtn) return;
+    if (typeof navigator.install !== 'function') return;
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+
+    installBtn.hidden = false;
+    installBtn.addEventListener('click', async function () {
+      installBtn.disabled = true;
+      try {
+        await navigator.install();
+        installBtn.hidden = true;
+      } catch (error) {
+        installBtn.disabled = false;
+        if (error && error.name === 'AbortError') return;
+        window.alert('安装失败：' + (error && error.message ? error.message : String(error)));
+      }
+    });
+  }
+
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     const register = function () {
@@ -255,6 +275,7 @@
     await TaskDB.purgeOldCompleted(30);
     await load();
     bindEvents();
+    setupInstallButton();
     render();
     registerSW();
   }
