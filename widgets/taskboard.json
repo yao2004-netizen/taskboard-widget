@@ -1,0 +1,1044 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.6",
+  "body": [
+    {
+      "type": "Container",
+      "$when": "${$host.widgetSize == \"small\"}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "任务板",
+          "weight": "bolder",
+          "size": "medium",
+          "spacing": "none"
+        },
+        {
+          "type": "TextBlock",
+          "text": "已完成 ${doneCount} / ${total}",
+          "size": "small",
+          "isSubtle": true,
+          "spacing": "small"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${nextTitle}",
+          "weight": "bolder",
+          "wrap": true,
+          "maxLines": 2,
+          "spacing": "small"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${nextMeta}",
+          "size": "small",
+          "isSubtle": true,
+          "spacing": "none"
+        },
+        {
+          "type": "ActionSet",
+          "spacing": "small",
+          "actions": [
+            {
+              "type": "Action.OpenUrl",
+              "title": "打开任务板",
+              "url": "${openUrl}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${$host.widgetSize == \"medium\"}",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "spacing": "none",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "任务板",
+                  "weight": "bolder",
+                  "size": "medium",
+                  "spacing": "none"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "剩 ${activeCount}",
+                  "size": "small",
+                  "isSubtle": true,
+                  "spacing": "none",
+                  "horizontalAlignment": "right"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has1}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task1Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task1Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task1Meta} · ${task1Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has2}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task2Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task2Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task2Meta} · ${task2Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has3}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task3Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task3Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task3Meta} · ${task3Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has4}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task4Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task4Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task4Meta} · ${task4Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has5}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task5Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task5Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task5Meta} · ${task5Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "暂无任务，打开任务板添加一条。",
+          "isSubtle": true,
+          "wrap": true,
+          "spacing": "medium",
+          "$when": "${isEmpty}"
+        },
+        {
+          "type": "ActionSet",
+          "spacing": "medium",
+          "actions": [
+            {
+              "type": "Action.OpenUrl",
+              "title": "打开任务板",
+              "url": "${openUrl}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${$host.widgetSize == \"large\"}",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "spacing": "none",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "任务板",
+                  "weight": "bolder",
+                  "size": "medium",
+                  "spacing": "none"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "剩 ${activeCount}",
+                  "size": "small",
+                  "isSubtle": true,
+                  "spacing": "none",
+                  "horizontalAlignment": "right"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has1}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task1Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task1Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task1Meta} · ${task1Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has2}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task2Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task2Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task2Meta} · ${task2Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has3}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task3Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task3Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task3Meta} · ${task3Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has4}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task4Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task4Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task4Meta} · ${task4Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has5}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task5Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task5Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task5Meta} · ${task5Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has6}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task6Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task6Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task6Meta} · ${task6Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has7}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task7Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task7Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task7Meta} · ${task7Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Container",
+          "spacing": "small",
+          "$when": "${has8}",
+          "selectAction": {
+            "type": "Action.OpenUrl",
+            "url": "${openUrl}"
+          },
+          "items": [
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "auto",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "ActionSet",
+                      "actions": [
+                        {
+                          "type": "Action.Execute",
+                          "title": "✓",
+                          "verb": "complete:${task8Id}",
+                          "style": "positive"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "verticalContentAlignment": "center",
+                  "items": [
+                    {
+                      "type": "TextBlock",
+                      "text": "${task8Title}",
+                      "wrap": true,
+                      "maxLines": 2,
+                      "weight": "bolder"
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "${task8Meta} · ${task8Priority}",
+                      "spacing": "none",
+                      "size": "small",
+                      "isSubtle": true,
+                      "wrap": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TextBlock",
+          "text": "暂无任务，打开任务板添加一条。",
+          "isSubtle": true,
+          "wrap": true,
+          "spacing": "medium",
+          "$when": "${isEmpty}"
+        },
+        {
+          "type": "Container",
+          "spacing": "medium",
+          "$when": "${doneCount > 0}",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "已完成 ${doneCount}",
+              "size": "small",
+              "isSubtle": true,
+              "weight": "bolder",
+              "spacing": "none"
+            },
+            {
+              "type": "Container",
+              "spacing": "small",
+              "$when": "${hasDone1}",
+              "items": [
+                {
+                  "type": "ColumnSet",
+                  "columns": [
+                    {
+                      "type": "Column",
+                      "width": "auto",
+                      "verticalContentAlignment": "center",
+                      "items": [
+                        {
+                          "type": "ActionSet",
+                          "actions": [
+                            {
+                              "type": "Action.Execute",
+                              "title": "↩",
+                              "verb": "restore:${done1Id}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Column",
+                      "width": "stretch",
+                      "verticalContentAlignment": "center",
+                      "items": [
+                        {
+                          "type": "TextBlock",
+                          "text": "${done1Title}",
+                          "wrap": true,
+                          "maxLines": 1,
+                          "size": "small",
+                          "isSubtle": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "spacing": "small",
+              "$when": "${hasDone2}",
+              "items": [
+                {
+                  "type": "ColumnSet",
+                  "columns": [
+                    {
+                      "type": "Column",
+                      "width": "auto",
+                      "verticalContentAlignment": "center",
+                      "items": [
+                        {
+                          "type": "ActionSet",
+                          "actions": [
+                            {
+                              "type": "Action.Execute",
+                              "title": "↩",
+                              "verb": "restore:${done2Id}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Column",
+                      "width": "stretch",
+                      "verticalContentAlignment": "center",
+                      "items": [
+                        {
+                          "type": "TextBlock",
+                          "text": "${done2Title}",
+                          "wrap": true,
+                          "maxLines": 1,
+                          "size": "small",
+                          "isSubtle": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "spacing": "small",
+              "$when": "${hasDone3}",
+              "items": [
+                {
+                  "type": "ColumnSet",
+                  "columns": [
+                    {
+                      "type": "Column",
+                      "width": "auto",
+                      "verticalContentAlignment": "center",
+                      "items": [
+                        {
+                          "type": "ActionSet",
+                          "actions": [
+                            {
+                              "type": "Action.Execute",
+                              "title": "↩",
+                              "verb": "restore:${done3Id}"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Column",
+                      "width": "stretch",
+                      "verticalContentAlignment": "center",
+                      "items": [
+                        {
+                          "type": "TextBlock",
+                          "text": "${done3Title}",
+                          "wrap": true,
+                          "maxLines": 1,
+                          "size": "small",
+                          "isSubtle": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ActionSet",
+          "spacing": "medium",
+          "actions": [
+            {
+              "type": "Action.OpenUrl",
+              "title": "打开任务板",
+              "url": "${openUrl}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

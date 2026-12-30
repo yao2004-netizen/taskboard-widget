@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1b1d" media="(prefers-color-scheme: dark)">
+  <title>任务板</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>任务板</h1>
+        <p id="statLine" class="stat-line">还没有任务</p>
+      </div>
+      <div class="header-actions">
+        <button id="exportBtn" class="btn" type="button">导出</button>
+        <label class="btn file-btn">导入<input id="importInput" type="file" accept="application/json,.json"></label>
+      </div>
+    </header>
+
+    <form id="addForm" class="add-form">
+      <input id="titleInput" class="title-input" type="text" placeholder="添加任务，例如：周三前交实验报告" autocomplete="off" required>
+      <div class="form-row">
+        <label class="field">截止日期<input id="dueInput" type="date"></label>
+        <label class="field">优先级
+          <select id="prioritySelect">
+            <option value="3">高</option>
+            <option value="2" selected>中</option>
+            <option value="1">低</option>
+          </select>
+        </label>
+        <button class="btn primary" type="submit">添加</button>
+      </div>
+    </form>
+
+    <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+    <details id="completedSection" class="completed" hidden>
+      <summary>已完成 <span id="doneCount">0</span></summary>
+      <ul id="doneList" class="task-list done-list"></ul>
+    </details>
+
+    <footer class="app-footer">
+      <span>数据只保存在本机浏览器</span>
+      <span>Windows 小组件：Win+W → 添加小组件</span>
+    </footer>
+  </main>
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

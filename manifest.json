@@ -1,0 +1,70 @@
+{
+  "name": "任务板",
+  "short_name": "任务板",
+  "description": "简洁的单清单任务板，支持 Windows 11 小组件。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f8",
+  "theme_color": "#f7f7f8",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/app-preview.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "任务板应用界面"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "任务板",
+      "short_name": "任务板",
+      "description": "查看待办、勾选完成，点标题打开任务板。",
+      "tag": "taskboard",
+      "template": "taskboard-template",
+      "ms_ac_template": "widgets/taskboard.json",
+      "data": "widgets/data.json",
+      "type": "application/json",
+      "screenshots": [
+        {
+          "src": "icons/widget-preview.png",
+          "sizes": "300x304",
+          "type": "image/png",
+          "label": "任务板小组件"
+        }
+      ],
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ],
+      "auth": false,
+      "update": 3600,
+      "multiple": false
+    }
+  ]
+}
