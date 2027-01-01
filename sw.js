@@ -1,7 +1,7 @@
 /* 任务板 Service Worker：静态缓存 + Windows 小组件生命周期。 */
 importScripts('./db.js');
 
-const CACHE_NAME = 'taskboard-v3';
+const CACHE_NAME = 'taskboard-v4';
 const WIDGET_TAG = 'taskboard';
 
 const APP_SHELL = [
@@ -15,6 +15,10 @@ const APP_SHELL = [
   './widgets/data.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-48.png',
+  './icons/icon-96.png',
+  './icons/icon-128.png',
+  './icons/icon-256.png',
   './icons/icon-maskable-512.png',
   './icons/icon-180.png',
   './icons/app-preview.png',
