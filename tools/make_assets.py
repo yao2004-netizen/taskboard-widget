@@ -91,31 +91,32 @@ def rounded_card(size, radius, fill, outline=None, width=1):
 
 
 def draw_widget_preview():
-    W, H = 300, 304
-    image = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    card = rounded_card((280, 284), 18, (255, 255, 255, 255), (229, 231, 235, 255), 1)
-    image.alpha_composite(card, (10, 10))
+    """小组件商店/选择器截图：600x400 RGB。"""
+    W, H = 600, 400
+    image = Image.new("RGB", (W, H), (235, 238, 244))
+    card = rounded_card((540, 340), 26, (255, 255, 255, 255), (229, 231, 235, 255), 1)
+    image.paste(card, (30, 30), card)
     d = ImageDraw.Draw(image)
 
-    d.text((28, 30), "任务板", font=font(19, True), fill=(22, 24, 29, 255))
-    d.text((226, 36), "剩 3", font=font(11), fill=(107, 114, 128, 255))
-    d.text((28, 60), "已完成 1 / 4", font=font(11), fill=(107, 114, 128, 255))
-    d.line([(28, 84), (272, 84)], fill=(229, 231, 235, 255), width=1)
+    d.text((62, 54), "任务板", font=font(30, True), fill=(22, 24, 29))
+    d.text((446, 62), "剩 3", font=font(19), fill=(107, 114, 128))
+    d.text((62, 98), "已完成 1 / 4", font=font(17), fill=(107, 114, 128))
+    d.line([(62, 130), (538, 130)], fill=(229, 231, 235), width=2)
 
     rows = [
-        ("写开题报告初稿", "今天 · 高", (220, 38, 38, 255)),
-        ("跑一组 MVS 对比实验", "明天 · 中", (217, 119, 6, 255)),
-        ("整理本周组会 PPT", "周五 · 低", (107, 114, 128, 255)),
+        ("写开题报告初稿", "今天 · 高", (220, 38, 38)),
+        ("跑一组 MVS 对比实验", "明天 · 中", (217, 119, 6)),
+        ("整理本周组会 PPT", "周五 · 低", (107, 114, 128)),
     ]
-    y = 100
+    y = 150
     for title, meta, color in rows:
-        d.rounded_rectangle([28, y, 44, y + 16], radius=4, outline=(156, 163, 175, 255), width=2)
-        d.text((54, y - 2), title, font=font(12, True), fill=(22, 24, 29, 255))
-        d.text((54, y + 18), meta, font=font(9), fill=color)
-        d.line([(28, y + 38), (272, y + 38)], fill=(243, 244, 246, 255), width=1)
-        y += 48
+        d.rounded_rectangle([62, y, 88, y + 26], radius=6, outline=(156, 163, 175), width=3)
+        d.text((104, y - 4), title, font=font(21, True), fill=(22, 24, 29))
+        d.text((104, y + 28), meta, font=font(15), fill=color)
+        d.line([(62, y + 62), (538, y + 62)], fill=(243, 244, 246), width=2)
+        y += 78
 
-    d.text((108, 258), "打开任务板", font=font(10), fill=(37, 99, 235, 255))
+    d.text((244, 326), "打开任务板", font=font(16), fill=(37, 99, 235))
     return image
 
 
@@ -159,7 +160,7 @@ def draw_app_preview():
 
 
 if __name__ == "__main__":
-    for size in (512, 192, 180, 32):
+    for size in (512, 256, 192, 180, 128, 96, 48, 32):
         draw_icon(size).save(ICONS / ("icon-%d.png" % size))
     draw_icon(512, maskable=True).save(ICONS / "icon-maskable-512.png")
     draw_widget_preview().save(ICONS / "widget-preview.png")
