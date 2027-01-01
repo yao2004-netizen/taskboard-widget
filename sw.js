@@ -1,7 +1,7 @@
 /* 任务板 Service Worker：静态缓存 + Windows 小组件生命周期。 */
 importScripts('./db.js');
 
-const CACHE_NAME = 'taskboard-v2';
+const CACHE_NAME = 'taskboard-v3';
 const WIDGET_TAG = 'taskboard';
 
 const APP_SHELL = [
@@ -44,17 +44,18 @@ self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
 
   event.respondWith((async function () {
-    const cached = await caches.match(event.request);
-    if (cached) return cached;
-
+    const sameOrigin = new URL(event.request.url).origin === self.location.origin;
+    /* 同源资源走网络优先：线上修复能立刻生效，断网时回退缓存。 */
     try {
       const response = await fetch(event.request);
-      if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+      if (response.ok && sameOrigin) {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+        caches.open(CACHE_NAME).then(function (cache) { return cache.put(event.request, copy); }).catch(function () {});
       }
       return response;
     } catch (error) {
+      const cached = await caches.match(event.request);
+      if (cached) return cached;
       const fallback = await caches.match('./index.html');
       if (fallback) return fallback;
       throw error;
