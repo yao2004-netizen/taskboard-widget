@@ -1,6 +1,7 @@
 {
   "name": "任务板",
   "short_name": "任务板",
+  "id": "./",
   "description": "简洁的单清单任务板，支持 Windows 11 小组件。",
   "lang": "zh-CN",
   "start_url": "./",
