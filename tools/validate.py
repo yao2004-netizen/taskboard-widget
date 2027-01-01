@@ -78,7 +78,7 @@ for rel, expected in image_expectations.items():
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 for match in re.findall(r'(?:src|href)="(\./[^"]+)"', html):
-    require_file(match[2:], "index.html")
+    require_file(match[2:].split("?")[0], "index.html")
 
 sw = (ROOT / "sw.js").read_text(encoding="utf-8")
 shell_match = re.search(r"const APP_SHELL = \[(.*?)\];", sw, re.S)
