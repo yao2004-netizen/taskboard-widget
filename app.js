@@ -247,7 +247,7 @@
     installBtn.addEventListener('click', async function () {
       installBtn.disabled = true;
       try {
-        const manifestUrl = new URL('./manifest.json', window.location.href).href;
+        const manifestUrl = new URL('./manifest.json?v=5', window.location.href).href;
         await navigator.install({ manifest: manifestUrl });
         installBtn.hidden = true;
       } catch (error) {
