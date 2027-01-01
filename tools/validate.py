@@ -26,7 +26,7 @@ widgets = manifest.get("widgets", [])
 if len(widgets) != 1:
     errors.append(f"widgets 数量应为 1，实际 {len(widgets)}")
 for widget in widgets:
-    for key in ("name", "description", "tag", "template", "ms_ac_template"):
+    for key in ("name", "description", "tag", "ms_ac_template", "screenshots"):
         if not widget.get(key):
             errors.append(f"widget 缺少字段 {key}")
     require_file(widget["ms_ac_template"], "widget ms_ac_template")
@@ -67,7 +67,7 @@ image_expectations = {
     "icons/icon-512.png": (512, 512),
     "icons/icon-maskable-512.png": (512, 512),
     "icons/icon-180.png": (180, 180),
-    "icons/widget-preview.png": (300, 304),
+    "icons/widget-preview.png": (600, 400),
 }
 for rel, expected in image_expectations.items():
     path = require_file(rel, "image")
